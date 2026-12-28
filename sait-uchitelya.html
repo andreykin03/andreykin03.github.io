@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сайт учителя русского языка и литературы — [Фамилия Имя Отчество]</title>
+<style>
+  :root{
+    --green:#2f4f43;
+    --green-dark:#22392f;
+    --cream:#faf6ee;
+    --paper:#fffdf8;
+    --brick:#b5502e;
+    --text:#33302b;
+    --muted:#7a746a;
+    --line:#e5ddcd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Georgia,'Times New Roman',serif;
+    background:var(--cream);
+    color:var(--text);
+    line-height:1.6;
+  }
+  /* ---------- ШАПКА ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--green);
+    color:#f3efe4;
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+  }
+  .nav{
+    max-width:1100px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;flex-wrap:wrap;gap:8px;
+  }
+  .logo{font-size:1.15rem;letter-spacing:.03em}
+  .logo span{color:#e8b98a;font-style:italic}
+  nav ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap}
+  nav a{
+    color:#f3efe4;text-decoration:none;font-size:.95rem;
+    padding:8px 12px;border-radius:8px;transition:background .25s;
+  }
+  nav a:hover{background:rgba(255,255,255,.12)}
+  /* ---------- ГЕРОЙ ---------- */
+  .hero{
+    max-width:1100px;margin:0 auto;
+    padding:64px 24px 56px;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;
+  }
+  .hero h1{font-size:2.4rem;line-height:1.25;color:var(--green-dark)}
+  .hero h1 em{color:var(--brick);font-style:italic}
+  .hero p{margin:18px 0 28px;color:var(--muted);font-size:1.1rem;max-width:46ch}
+  .btn{
+    display:inline-block;padding:13px 26px;border-radius:999px;
+    text-decoration:none;font-size:1rem;margin-right:12px;transition:transform .2s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-main{background:var(--brick);color:#fff}
+  .btn-ghost{border:1.5px solid var(--green);color:var(--green)}
+  .hero-art{
+    background:linear-gradient(145deg,#33544a,#22392f);
+    border-radius:24px;min-height:320px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 14px 30px rgba(47,79,67,.25);
+  }
+  .hero-art svg{width:75%;height:auto}
+  /* ---------- ОБЩЕЕ ДЛЯ СЕКЦИЙ ---------- */
+  section{max-width:1100px;margin:0 auto;padding:56px 24px}
+  .kicker{
+    color:var(--brick);text-transform:uppercase;letter-spacing:.14em;
+    font-size:.8rem;font-weight:bold;margin-bottom:8px;
+  }
+  h2{font-size:1.9rem;color:var(--green-dark);margin-bottom:20px}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+  /* ---------- ОБО МНЕ ---------- */
+  .about{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start}
+  .photo{
+    background:var(--paper);border:1px solid var(--line);border-radius:20px;
+    padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.06);text-align:center;
+  }
+  .photo .ph{
+    height:260px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    background:repeating-linear-gradient(45deg,#efe8d8,#efe8d8 12px,#f6f0e2 12px,#f6f0e2 24px);
+    color:var(--muted);font-style:italic;
+  }
+  .photo figcaption{margin-top:10px;font-size:.85rem;color:var(--muted)}
+  .facts{list-style:none;display:grid;gap:12px}
+  .facts li{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:14px 18px;display:flex;gap:12px;align-items:flex-start;
+  }
+  .facts .ic{color:var(--brick);font-size:1.2rem;line-height:1.4}
+  /* ---------- МАТЕРИАЛЫ ---------- */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;
+    padding:22px;display:flex;flex-direction:column;gap:10px;
+    transition:transform .25s,box-shadow .25s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+  .card .ic{font-size:1.8rem}
+  .card h3{font-size:1.1rem;color:var(--green-dark)}
+  .card p{color:var(--muted);font-size:.92rem;flex:1}
+  .card a{color:var(--brick);text-decoration:none;font-weight:bold}
+  .card a:hover{text-decoration:underline}
+  /* ---------- СОЧИНЕНИЕ ---------- */
+  .steps{counter-reset:step;display:grid;gap:14px;max-width:760px}
+  .step{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px 18px 64px;position:relative;
+  }
+  .step::before{
+    counter-increment:step;content:counter(step);
+    position:absolute;left:16px;top:18px;
+    width:32px;height:32px;border-radius:50%;
+    background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.95rem;
+  }
+  .step b{color:var(--green-dark)}
+  /* ---------- ТРЕНАЖЁР ---------- */
+  .quiz{max-width:720px}
+  .q{
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:20px;margin-bottom:14px;
+  }
+  .q h3{font-size:1.05rem;margin-bottom:12px}
+  .opts{display:grid;gap:8px}
+  .opts button{
+    text-align:left;padding:11px 16px;border-radius:10px;
+    border:1.5px solid var(--line);background:#fff;cursor:pointer;
+    font-family:inherit;font-size:.98rem;transition:border-color .2s,background .2s;
+  }
+  .opts button:hover{border-color:var(--green)}
+  .opts button.right{border-color:#3f7d4f;background:#eef7ef}
+  .opts button.wrong{border-color:#c05252;background:#fbeeec}
+  .quiz-bar{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    margin-top:10px;
+  }
+  #quizResult{font-size:1.1rem;font-weight:bold;color:var(--green-dark)}
+  #quizBtn{
+    padding:12px 28px;border:none;border-radius:999px;background:var(--brick);
+    color:#fff;font-size:1rem;cursor:pointer;font-family:inherit;
+  }
+  #quizBtn:hover{filter:brightness(1.08)}
+  /* ---------- КОНТАКТЫ ---------- */
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:860px}
+  .contact{
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:20px;text-align:center;
+  }
+  .contact .ic{font-size:1.6rem;color:var(--brick)}
+  .contact h3{margin:8px 0 4px;font-size:1rem;color:var(--green-dark)}
+  .contact p,.contact a{color:var(--muted);font-size:.95rem;text-decoration:none}
+  /* ---------- ПОДВАЛ ---------- */
+  footer{
+    background:var(--green-dark);color:#cfc9ba;
+    text-align:center;padding:28px 20px;font-size:.9rem;margin-top:40px;
+  }
+  /* ---------- АДАПТИВ ---------- */
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;padding:44px 20px}
+    .hero-art{min-height:220px;order:-1}
+    .about{grid-template-columns:1fr}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+    .hero h1{font-size:1.9rem}
+  }
+  @media(max-width:520px){
+    .cards{grid-template-columns:1fr}
+    nav ul{gap:0}
+    nav a{padding:8px 8px;font-size:.88rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">[Фамилия Имя Отчество] <span>— учитель русского языка и литературы</span></div>
+    <nav>
+      <ul>
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#materials">Материалы</a></li>
+        <li><a href="#sochinenie">Сочинение</a></li>
+        <li><a href="#quiz">Тренажёр</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ПЕРВЫЙ ЭКРАН -->
+<div class="hero">
+  <div class="reveal on">
+    <h1>Слово — это <em>инструмент</em>,<br>который меняет мир</h1>
+    <p>Здравствуйте! Я — учитель русского языка и литературы [Фамилия Имя Отчество], [школа], [классы]. На этом сайте — памятки, планы сочинений, списки для чтения и тренажёр по орфографии.</p>
+    <a class="btn btn-main" href="#materials">К материалам</a>
+    <a class="btn btn-ghost" href="#quiz">Пройти тренажёр</a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <!-- Раскрытая книга и перо -->
+    <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 160 Q90 130 150 150 Q210 130 260 160 L260 60 Q210 30 150 55 Q90 30 40 60 Z" fill="#faf6ee"/>
+      <path d="M150 55 L150 150" stroke="#d8cfba" stroke-width="3"/>
+      <g stroke="#b5502e" stroke-width="4" stroke-linecap="round" opacity=".85">
+        <line x1="60" y1="75" x2="120" y2="63"/>
+        <line x1="60" y1="95" x2="120" y2="83"/>
+        <line x1="60" y1="115" x2="120" y2="103"/>
+        <line x1="180" y1="63" x2="240" y2="75"/>
+        <line x1="180" y1="83" x2="240" y2="95"/>
+        <line x1="180" y1="103" x2="240" y2="115"/>
+      </g>
+      <path d="M200 190 C210 150 235 110 262 92 L272 100 C250 124 228 158 218 196 Z" fill="#e8b98a" stroke="#c8934f" stroke-width="2"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ОБО МНЕ -->
+<section id="about" class="reveal">
+  <div class="kicker">Обо мне</div>
+  <h2>Немного о педагоге</h2>
+  <div class="about">
+    <figure class="photo">
+      <div class="ph">Фото</div>
+      <figcaption>Замените этот блок на своё фото</figcaption>
+    </figure>
+    <div>
+      <ul class="facts">
+        <li><span class="ic">🎓</span><span><b>Образование:</b> [вуз], филологический факультет, специальность «Русский язык и литература».</span></li>
+        <li><span class="ic">📚</span><span><b>Стаж:</b> [количество] лет преподавания в [школа].</span></li>
+        <li><span class="ic">✏️</span><span><b>Профиль:</b> подготовка к ОГЭ и ЕГЭ по русскому языку и литературе, развитие функциональной грамотности.</span></li>
+        <li><span class="ic">🏆</span><span><b>Достижения:</b> [достижения, конкурсы, публикации].</span></li>
+        <li><span class="ic">💡</span><span><b>Кредо:</b> «[Любимая цитата или девиз]».</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- МАТЕРИАЛЫ -->
+<section id="materials" class="reveal">
+  <div class="kicker">Ученикам</div>
+  <h2>Материалы и памятки</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="ic">📝</div>
+      <h3>«Н» и «НН»</h3>
+      <p>Полная памятка: когда пишется одна Н, когда две, слова-исключения и алгоритм рассуждения.</p>
+      <a href="#">Скачать PDF</a>
+    </div>
+    <div class="card">
+      <div class="ic">🗂️</div>
+      <h3>Списки для чтения</h3>
+      <p>Произведения по программе: 5–9 классы и 10–11 классы с разбивкой по четвертям.</p>
+      <a href="#">Скачать PDF</a>
+    </div>
+    <div class="card">
+      <div class="ic">📖</div>
+      <h3>Словарный минимум</h3>
+      <p>Слова с непроверяемыми орфограммами по классам, удобные для заучивания.</p>
+      <a href="#">Скачать PDF</a>
+    </div>
+    <div class="card">
+      <div class="ic">📐</div>
+      <h3>План сочинения</h3>
+      <p>Универсальная структура сочинения ЕГЭ: от проблемы к выводу, с примерами клише.</p>
+      <a href="#sochinenie">Открыть ниже</a>
+    </div>
+  </div>
+</section>
+
+<!-- ПЛАН СОЧИНЕНИЯ -->
+<section id="sochinenie" class="reveal">
+  <div class="kicker">Подготовка к ЕГЭ</div>
+  <h2>Сочинение за пять шагов</h2>
+  <div class="steps">
+    <div class="step"><b>Проблема.</b> Определите главную проблему текста. Используйте вопросы: над чем заставляет задуматься автор? Клише: «В предложенном тексте автор поднимает проблему…».</div>
+    <div class="step"><b>Комментарий.</b> Приведите два примера-иллюстрации из текста с пояснением и смысловой связью между ними.</div>
+    <div class="step"><b>Позиция автора.</b> Сформулируйте ответ автора на поставленный вопрос, опираясь на комментарий.</div>
+    <div class="step"><b>Собственное мнение.</b> Выразите согласие или несогласие и обоснуйте: пример из жизни, литературы, истории.</div>
+    <div class="step"><b>Вывод.</b> Завершите рассуждение итогом, перекликающимся с проблемой. Затем вычитайте текст на речевые и орфографические ошибки.</div>
+  </div>
+</section>
+
+<!-- ТРЕНАЖЁР -->
+<section id="quiz" class="reveal">
+  <div class="kicker">Практика</div>
+  <h2>Тренажёр по орфографии и литературе</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-bar">
+    <button id="quizBtn" type="button">Проверить ответы</button>
+    <div id="quizResult"></div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section id="contacts" class="reveal">
+  <div class="kicker">Связь</div>
+  <h2>Как со мной связаться</h2>
+  <div class="contact-grid">
+    <div class="contact">
+      <div class="ic">✉️</div>
+      <h3>Электронная почта</h3>
+      <a href="mailto:[адрес почты]">[адрес почты]</a>
+    </div>
+    <div class="contact">
+      <div class="ic">🕘</div>
+      <h3>Консультации</h3>
+      <p>[день недели], [время], кабинет [номер кабинета]</p>
+    </div>
+    <div class="contact">
+      <div class="ic">🏫</div>
+      <h3>Школа</h3>
+      <p>[школа]</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © [Фамилия Имя Отчество], учитель русского языка и литературы · [год]
+</footer>
+
+<script>
+/* Плавное появление блоков при прокрутке */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* Тренажёр */
+const QUESTIONS = [
+  { q: 'В каком слове пишется НН?', opts: ['кован__ый мастером', 'стеклян__ый', 'жарен__ый картофель', 'льнян__ой'], a: 1 },
+  { q: 'В каком слове пропущена буква Е?', opts: ['прил_гать', 'изл_жение', 'предл_гать', 'подр_сти'], a: 1 },
+  { q: 'Кто автор романа «Преступление и наказание»?', opts: ['Л. Н. Толстой', 'Ф. М. Достоевский', 'И. С. Тургенев', 'А. П. Чехов'], a: 1 },
+  { q: 'Какое средство выразительности в строке «горит восток зарёю новой»?', opts: ['гипербола', 'литота', 'олицетворение', 'анафора'], a: 2 },
+  { q: 'В каком варианте НЕ пишется слитно?', opts: ['(не)смотря на дождь', '(не)высокий, а низкий', '(не)было дома', '(не)ряшливый вид'], a: 3 }
+];
+
+const box = document.getElementById('quizBox');
+QUESTIONS.forEach((item, qi) => {
+  const div = document.createElement('div');
+  div.className = 'q';
+  div.innerHTML = '<h3>' + (qi + 1) + '. ' + item.q + '</h3>';
+  const opts = document.createElement('div');
+  opts.className = 'opts';
+  item.opts.forEach((text, oi) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = text;
+    b.onclick = () => {
+      opts.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong'));
+      if (oi === item.a) { b.classList.add('right'); div.dataset.answer = '1'; }
+      else { b.classList.add('wrong'); div.dataset.answer = '0'; }
+    };
+    opts.appendChild(b);
+  });
+  div.appendChild(opts);
+  box.appendChild(div);
+});
+
+document.getElementById('quizBtn').onclick = () => {
+  const qs = document.querySelectorAll('.q');
+  const answered = [...qs].filter(d => d.dataset.answer);
+  const right = [...qs].filter(d => d.dataset.answer === '1').length;
+  const res = document.getElementById('quizResult');
+  if (answered.length < qs.length) {
+    res.textContent = 'Ответьте на все вопросы: отвечено ' + answered.length + ' из ' + qs.length + '.';
+    return;
+  }
+  res.textContent = 'Результат: ' + right + ' из ' + qs.length + '.' +
+    (right === qs.length ? ' Отлично!' : right >= 3 ? ' Хорошо, но есть что повторить.' : ' Повторите памятки выше!');
+};
+</script>
+</body>
+</html>
